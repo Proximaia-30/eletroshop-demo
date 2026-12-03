@@ -37,12 +37,13 @@ a{color:inherit}
 .hero h1 em{font-style:normal;color:var(--orange)}
 .hero p.lead{color:var(--mut);max-width:34ch;font-size:1.1rem}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.hero-ph{position:relative;aspect-ratio:3/4;max-height:68svh;justify-self:center;width:min(78vw,430px);border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #000a}
-.hero-ph img{position:absolute;inset:-8% 0 -8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.hero-ph{position:relative;aspect-ratio:1/1;justify-self:center;width:min(92vw,560px);border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #000a}
+.hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;animation:slidein 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slidein{from{transform:translateX(-30%);opacity:0}to{transform:none;opacity:1}}
 .tag{position:absolute;left:12px;bottom:12px;background:#070b1ecc;border:1px solid var(--line);padding:.3em .7em;border-radius:999px;font-size:.72rem;letter-spacing:.06em}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;color:var(--mut);font-size:.82rem}
 .chips span{border:1px solid var(--line);padding:.35em .8em;border-radius:999px}
-@media(min-width:900px){.hero .wrap{grid-template-columns:1.1fr .9fr;gap:60px}.hero-ph{max-height:78svh;width:min(34vw,470px)}}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.1fr .9fr;gap:60px}.hero-ph{width:min(40vw,560px)}}
 /* marquee */
 .marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--navy2)}
 .marq div{display:inline-block;padding:14px 0;animation:mq 28s linear infinite;font-family:'Barlow Condensed';font-weight:700;font-size:1.5rem;text-transform:uppercase;letter-spacing:.04em}
@@ -68,6 +69,28 @@ section{position:relative}
 .prog{margin:0 4vw;height:3px;background:var(--line);border-radius:3px}
 .prog i{display:block;height:100%;width:0;background:var(--orange);border-radius:3px}
 @media(min-width:900px){.track figure{flex-basis:340px}}
+
+/* 360 catalog */
+.cat{padding:clamp(64px,10vw,120px) 0;background:linear-gradient(#070b1e,#0d1536)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin-top:26px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;font:600 .9rem Barlow;color:var(--ink);background:transparent;border:1px solid var(--line);padding:.6em 1.1em;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--orange);color:#120700;border-color:var(--orange)}
+.stage{display:grid;gap:24px}
+@media(min-width:900px){.stage{grid-template-columns:1.2fr .8fr;align-items:center}}
+.spin{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#0a1030;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.spin:active{cursor:grabbing}
+.spin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;-webkit-user-drag:none}
+.spin img.on{opacity:1}
+.spin .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#070b1ecc;border:1px solid var(--line);padding:.35em .9em;border-radius:999px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;white-space:nowrap}
+.dots{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px}
+.dots i{flex:1;height:3px;background:#ffffff26;border-radius:3px}
+.dots i.on{background:var(--orange)}
+.pinfo h3{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800}
+.pinfo p{color:var(--mut);margin:10px 0 20px;max-width:34ch}
+.pinfo .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pinfo .meta span{border:1px solid var(--line);padding:.3em .8em;border-radius:999px;font-size:.8rem;color:var(--mut)}
+.ainote{margin-top:16px;color:var(--mut);font-size:.8rem}
 /* models */
 .grid{display:grid;gap:16px;margin-top:36px;grid-template-columns:1fr}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -119,7 +142,7 @@ footer a{color:var(--ink)}
 dialog{margin:auto;background:var(--navy2);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(520px,92vw)}
 dialog::backdrop{background:#000a}
 dialog p{color:var(--mut);margin:10px 0}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marq div{animation:none}html{scroll-behavior:auto}.hero-ph img{height:100%;inset:0}.btn:hover,.chan a:hover{transform:none}
+@media(prefers-reduced-motion:reduce){.hero-ph img{animation:none}.spin .hint{display:none}.rv{opacity:1;transform:none;transition:none}.marq div{animation:none}html{scroll-behavior:auto}.hero-ph img{height:100%;inset:0}.btn:hover,.chan a:hover{transform:none}
  .hs{height:auto}.hs .stick{position:static;height:auto;padding:40px 0}.track{overflow-x:auto;transform:none!important}.prog{display:none}}
 </style>
 </head>
@@ -145,8 +168,8 @@ dialog p{color:var(--mut);margin:10px 0}
       <div class="chips"><span>Importador</span><span>Atacado e varejo</span><span>Assistência técnica</span></div>
     </div>
     <div class="hero-ph">
-      <img id="heroimg" src="img/x15.jpg" alt="Moto elétrica X15 Inglesa exposta na loja Eletro Shop, em Pinhais" fetchpriority="high">
-      <span class="tag">FOTO REAL · LOJA PINHAIS</span>
+      <img id="heroimg" src="img/360/x15-2.jpg" alt="Moto elétrica X15 Inglesa, vista lateral" fetchpriority="high">
+      <span class="tag">X15 INGLESA · IMAGEM GERADA POR IA A PARTIR DA FOTO REAL</span>
     </div>
   </div>
 </section>
@@ -166,6 +189,25 @@ dialog p{color:var(--mut);margin:10px 0}
       <figure><img loading="lazy" src="img/matinhos.jpg" alt="Carga de scooters para a loja do litoral"><figcaption>Estoque a caminho do litoral</figcaption></figure>
     </div>
     <div class="prog"><i id="prog"></i></div>
+  </div>
+</section>
+
+
+<section class="cat" id="catalogo">
+  <div class="wrap">
+    <p class="kicker rv">Catálogo 360</p>
+    <h2 class="rv">Gire e<br><em>escolha</em></h2>
+    <p class="sub rv">Arraste a moto para ver por todos os lados. Valores e condições, só no WhatsApp.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="stage">
+      <div class="spin" id="spin" aria-label="Moto girando 360 graus"><div class="dots" id="dots"></div><span class="hint">Arraste para girar</span></div>
+      <div class="pinfo">
+        <h3 id="pname"></h3><p id="pdesc"></p>
+        <div class="meta" id="pmeta"></div>
+        <a class="btn" id="pcta" target="_blank" rel="noopener">Pedir valor no WhatsApp</a>
+        <p class="ainote">Imagens geradas por IA a partir de fotos reais da loja, para apresentação. Podem diferir em detalhes do produto físico.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -261,6 +303,7 @@ dialog p{color:var(--mut);margin:10px 0}
   <button class="btn" id="privx">Fechar</button>
 </dialog>
 
+<script src="products.js"></script>
 <script>
 (function(){
   var NUM='5541987491950', reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -276,13 +319,37 @@ dialog p{color:var(--mut);margin:10px 0}
   function upd(){
     tick=false; var y=scrollY, vh=innerHeight;
     if(!reduce){
-      if(y<vh*1.2){var p=Math.min(1,y/vh); hero.style.transform='translateY('+(p*9)+'%) scale('+(1+p*.08)+')'}
+      if(y<vh*1.2){var p=Math.min(1,y/vh); hero.style.transform='translateX('+(p*18)+'%) scale('+(1+p*.06)+')'}
       var r=hs.getBoundingClientRect(), tot=hs.offsetHeight-vh, p2=Math.max(0,Math.min(1,-r.top/tot));
       var max=tr.scrollWidth-innerWidth+innerWidth*.08; tr.style.transform='translateX('+(-p2*Math.max(0,max))+'px)'; pr.style.width=(p2*100)+'%';
     }
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
   addEventListener('resize',upd); upd();
+
+  // 360 viewer
+  var PRODUCTS=window.PRODUCTS||[];
+  var tabs=document.getElementById('tabs'), spin=document.getElementById('spin'), dots=document.getElementById('dots');
+  var cur=null, idx=0, auto=null, imgs=[], dragging=false;
+  function show(i){ i=((i%imgs.length)+imgs.length)%imgs.length; imgs.forEach(function(m,k){m.classList.toggle('on',k===i)}); [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)}); idx=i }
+  function load(p){
+    cur=p; clearInterval(auto); imgs.forEach(function(m){m.remove()}); imgs=[]; dots.innerHTML='';
+    p.frames.forEach(function(src,k){var m=new Image(); m.src=src; m.alt=p.name+' ângulo '+(k+1); m.draggable=false; if(k>0)m.loading='lazy'; spin.insertBefore(m,dots); imgs.push(m); var d=document.createElement('i'); dots.appendChild(d)});
+    dots.style.display=p.frames.length>1?'flex':'none'; spin.querySelector('.hint').style.display=p.frames.length>1?'':'none';
+    document.getElementById('pname').textContent=p.name; document.getElementById('pdesc').textContent=p.desc;
+    var meta=document.getElementById('pmeta'); meta.innerHTML=''; p.meta.forEach(function(t){var s=document.createElement('span'); s.textContent=t; meta.appendChild(s)});
+    document.getElementById('pcta').href='https://wa.me/5541987491950?text='+encodeURIComponent('Olá! Quero saber o valor e as condições da '+p.name+'.');
+    [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.id===p.id)});
+    show(p.start||0); if(!reduce && p.frames.length>1) startAuto();
+  }
+  function startAuto(){clearInterval(auto); auto=setInterval(function(){ if(!dragging) show(idx+1) },1100)}
+  PRODUCTS.forEach(function(p){var b=document.createElement('button'); b.textContent=p.name; b.dataset.id=p.id; b.setAttribute('role','tab'); b.onclick=function(){load(p)}; tabs.appendChild(b)});
+  var sx=0, si=0, moved=false;
+  function pd(e){dragging=true; moved=false; sx=e.clientX; si=idx; clearInterval(auto); spin.setPointerCapture&&spin.setPointerCapture(e.pointerId)}
+  function pm(e){ if(!dragging||!cur) return; var dx=e.clientX-sx; var step=spin.clientWidth/imgs.length*1.1; var n=Math.round(-dx/step); if(n!==0) moved=true; show(si+n) }
+  function pu(){ if(!dragging) return; dragging=false; if(!reduce && cur && cur.frames.length>1) setTimeout(startAuto,2500) }
+  spin.addEventListener('pointerdown',pd); spin.addEventListener('pointermove',pm); spin.addEventListener('pointerup',pu); spin.addEventListener('pointercancel',pu);
+  if(PRODUCTS.length) load(PRODUCTS[0]);
   // cookies (LGPD): analytics only after Aceitar
   var ck=document.getElementById('ck'), K='es_cookie';
   try{ if(!localStorage.getItem(K)) setTimeout(function(){ck.classList.add('show')},900) }catch(e){ck.classList.add('show')}
