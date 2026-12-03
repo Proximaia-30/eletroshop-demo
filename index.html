@@ -144,6 +144,18 @@ dialog::backdrop{background:#000a}
 dialog p{color:var(--mut);margin:10px 0}
 @media(prefers-reduced-motion:reduce){.hero-ph img{animation:none}.spin .hint{display:none}.rv{opacity:1;transform:none;transition:none}.marq div{animation:none}html{scroll-behavior:auto}.hero-ph img{height:100%;inset:0}.btn:hover,.chan a:hover{transform:none}
  .hs{height:auto}.hs .stick{position:static;height:auto;padding:40px 0}.track{overflow-x:auto;transform:none!important}.prog{display:none}}
+
+.ln{display:block;animation:lnin .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes lnin{from{opacity:0;transform:translateY(60%);clip-path:inset(0 0 100% 0);filter:blur(6px)}to{opacity:1;transform:none;clip-path:inset(0);filter:none}}
+.hero .kicker,.hero p.lead,.hero .wrap>div>div,.hero .chips{animation:fup .8s ease .7s both}
+@keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-ph{animation:glow 3.4s ease-in-out 1.2s infinite alternate}
+@keyframes glow{from{box-shadow:0 30px 80px #000a,0 0 30px #ff6a0033}to{box-shadow:0 30px 80px #000a,0 0 70px #ff6a0099,0 0 120px #2457ff55}}
+.hero-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(-120%);animation:sheen 1.6s ease 1s both;pointer-events:none}
+@keyframes sheen{to{transform:translateX(120%)}}
+.hero:before{animation:bgp 6s ease-in-out infinite alternate}
+@keyframes bgp{from{opacity:.7}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ln,.hero .kicker,.hero p.lead,.hero .wrap>div>div,.hero-ph,.hero-ph:after,.hero:before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -157,7 +169,7 @@ dialog p{color:var(--mut);margin:10px 0}
   <div class="wrap">
     <div>
       <p class="kicker">Pinhais · Paraná</p>
-      <h1>Moto elétrica<br>de <em>verdade</em>,<br>na sua mão.</h1>
+      <h1><span class="ln" style="--d:.1s">Moto elétrica</span><span class="ln" style="--d:.28s">de <em>verdade</em>,</span><span class="ln" style="--d:.46s">na sua mão.</span></h1>
       <p class="lead">Atacado e varejo, assistência técnica e atendimento direto com quem entende. Venha conhecer na loja.</p>
       <div class="cta">
         <a class="btn" data-wa="Olá! Vim pelo site da Eletro Shop e quero saber mais sobre as motos elétricas.">
